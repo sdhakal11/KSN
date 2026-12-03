@@ -1,0 +1,137 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Mukta", ui-sans-serif, system-ui, "Noto Sans Devanagari", sans-serif;
+
+  --color-brand-50: #e3ebe1;
+  --color-brand-100: #d0e0d2;
+  --color-brand-200: #a9c9b0;
+  --color-brand-500: #3d8a55;
+  --color-brand-600: #2a7343;
+  --color-brand-700: #1f5c34;
+  --color-brand-800: #184a2a;
+  --color-brand-900: #113520;
+
+  --color-harvest-50: #f6eccd;
+  --color-harvest-100: #ffecb3;
+  --color-harvest-400: #f5bd2a;
+  --color-harvest-500: #e9a400;
+  --color-harvest-700: #8a5f00;
+
+  /* Neumorphism: every surface shares the page colour and gets its depth from
+     a light shadow (top-left) and a dark shadow (bottom-right). */
+  --color-surface: #e7ebe3;
+  --color-card: #e7ebe3;
+  --color-ink: #17201b;
+  --color-muted: #4d5952;
+  --color-line: #d3d9cf;
+
+  --color-stock-in: #186a35;
+  --color-stock-in-bg: #d3e9d8;
+  --color-stock-low: #7a4f00;
+  --color-stock-low-bg: #f4e3b5;
+  --color-stock-out: #962c25;
+  --color-stock-out-bg: #f1d6d2;
+}
+
+:root {
+  color-scheme: light;
+  --neu-dark: rgb(150 163 146 / 0.6);
+  --neu-light: rgb(255 255 255 / 0.85);
+  --neu-dark-green: rgb(10 35 18 / 0.45);
+  --neu-light-green: rgb(70 140 92 / 0.45);
+}
+
+/* Raised surfaces, from subtle to strong. */
+@utility neu-sm {
+  background-color: var(--color-surface);
+  box-shadow: 3px 3px 7px var(--neu-dark), -3px -3px 7px var(--neu-light);
+}
+@utility neu {
+  background-color: var(--color-surface);
+  box-shadow: 7px 7px 16px var(--neu-dark), -7px -7px 16px var(--neu-light);
+}
+@utility neu-lg {
+  background-color: var(--color-surface);
+  box-shadow: 14px 14px 32px var(--neu-dark), -14px -14px 32px var(--neu-light);
+}
+
+/* Pressed-in wells: inputs, icon holders, image frames. */
+@utility neu-inset {
+  background-color: var(--color-surface);
+  box-shadow: inset 5px 5px 10px var(--neu-dark), inset -5px -5px 10px var(--neu-light);
+}
+@utility neu-inset-sm {
+  background-color: var(--color-surface);
+  box-shadow: inset 2px 2px 5px var(--neu-dark), inset -2px -2px 5px var(--neu-light);
+}
+
+/* Secondary buttons: raised, and pressed in while tapped. */
+@utility neu-btn {
+  background-color: var(--color-surface);
+  box-shadow: 4px 4px 9px var(--neu-dark), -4px -4px 9px var(--neu-light);
+  transition: box-shadow 150ms ease, color 150ms ease, transform 150ms ease;
+  &:hover {
+    box-shadow: 2px 2px 5px var(--neu-dark), -2px -2px 5px var(--neu-light);
+  }
+  &:active {
+    box-shadow: inset 3px 3px 7px var(--neu-dark), inset -3px -3px 7px var(--neu-light);
+  }
+}
+
+/* Main actions stay solid colour so they are easy to spot in sunlight. */
+@utility neu-primary {
+  color: #fff;
+  background: linear-gradient(145deg, #26703f, #1c5330);
+  box-shadow: 5px 5px 12px var(--neu-dark), -5px -5px 12px var(--neu-light);
+  transition: box-shadow 150ms ease, filter 150ms ease;
+  &:hover {
+    filter: brightness(1.08);
+  }
+  &:active {
+    box-shadow: inset 3px 3px 7px rgb(0 0 0 / 0.35), inset -2px -2px 6px rgb(255 255 255 / 0.15);
+  }
+}
+@utility neu-accent {
+  color: var(--color-brand-900);
+  background: linear-gradient(145deg, #f7c642, #e2a000);
+  box-shadow: 5px 5px 12px var(--neu-dark), -5px -5px 12px var(--neu-light);
+  transition: box-shadow 150ms ease, filter 150ms ease;
+  &:hover {
+    filter: brightness(1.05);
+  }
+  &:active {
+    box-shadow: inset 3px 3px 7px rgb(0 0 0 / 0.25), inset -2px -2px 6px rgb(255 255 255 / 0.3);
+  }
+}
+
+/* Raised and pressed surfaces on the dark green footer. */
+@utility neu-dark {
+  background-color: var(--color-brand-800);
+  box-shadow: 6px 6px 14px var(--neu-dark-green), -6px -6px 14px var(--neu-light-green);
+}
+@utility neu-dark-inset {
+  background-color: var(--color-brand-800);
+  box-shadow: inset 4px 4px 9px var(--neu-dark-green), inset -4px -4px 9px var(--neu-light-green);
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background: var(--color-surface);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  line-height: 1.55;
+}
+
+/* Devanagari needs a little more line height than Latin text. */
+:lang(ne) body {
+  line-height: 1.65;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-harvest-500);
+  outline-offset: 3px;
+}
