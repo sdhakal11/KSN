@@ -7,6 +7,7 @@
  *
  * Every inquiry is added to the "All inquiries" tab and to a tab named after the branch,
  * so each branch can open its own tab. Change "New" in the Status column to "Called" etc.
+ * It is also emailed to the Google account that owns the script.
  */
 
 const ALL_TAB = "All inquiries";
@@ -44,7 +45,32 @@ function doPost(e) {
   } finally {
     lock.releaseLock();
   }
+  notify(row);
   return reply({ ok: true });
+}
+
+/** Emails the inquiry to the script owner. A failed email never loses the saved row. */
+function notify(row) {
+  const [, branch, name, phone, place, machine, message] = row.map((v) => String(v).replace(/^'/, ""));
+  try {
+    MailApp.sendEmail({
+      to: Session.getEffectiveUser().getEmail(),
+      subject: `New inquiry: ${name} (${branch})`,
+      body: [
+        `Branch: ${branch}`,
+        `Name: ${name}`,
+        `Phone: ${phone}`,
+        `Village or town: ${place || "-"}`,
+        `Machine: ${machine}`,
+        "",
+        message || "(no message)",
+        "",
+        `All inquiries: ${SpreadsheetApp.getActiveSpreadsheet().getUrl()}`,
+      ].join("\n"),
+    });
+  } catch (err) {
+    console.error("Email failed: " + err);
+  }
 }
 
 /** Opening the web app URL in a browser shows this, which confirms the deployment works. */

@@ -1,0 +1,64 @@
+# Builds the site and publishes it to GitHub Pages.
+# Runs on every push to main, every hour (to pick up Google Sheet edits),
+# and by hand from the Actions tab ("Run workflow").
+#
+# Repository variables (Settings > Secrets and variables > Actions > Variables):
+#   KSN_DATA_SOURCE  "sample" (default) uses data/sample.xlsx; "sheet" reads the live Google Sheet.
+#   KSN_LIVE         set to "true" at launch so search engines may list the site.
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "17 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+
+      - id: pages
+        uses: actions/configure-pages@v5
+
+      - run: npm ci
+
+      - name: Build static site
+        run: npx next build && node scripts/static-extras.mjs
+        env:
+          KSN_STATIC_EXPORT: "1"
+          # "/KSN" on sdhakal11.github.io, empty once a custom domain is set.
+          NEXT_PUBLIC_BASE_PATH: ${{ steps.pages.outputs.base_path }}
+          NEXT_PUBLIC_SITE_URL: ${{ steps.pages.outputs.base_url }}
+          KSN_DATA_SOURCE: ${{ vars.KSN_DATA_SOURCE || 'sample' }}
+          KSN_NOINDEX: ${{ vars.KSN_LIVE == 'true' && '0' || '1' }}
+
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: out
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
