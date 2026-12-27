@@ -77,6 +77,11 @@ export function Catalog({
     });
   }, [products, filters]);
 
+  // Brands follow the chosen category: with "Tractors" picked, only Eicher is listed.
+  const brandsFor = (category: string) =>
+    category ? brands.filter((b) => products.some((p) => p.categoryId === category && p.brand === b)) : brands;
+  const brandOptions = brandsFor(filters.category);
+
   const active = filters.q || filters.category || filters.brand || filters.branch || filters.stock;
   // Map digits by hand: not every browser ships Nepali number formatting.
   const count = locale === "ne" ? String(results.length).replace(/\d/g, (d) => "०१२३४५६७८९"[Number(d)]) : String(results.length);
@@ -102,7 +107,11 @@ export function Catalog({
           <label>
             <span className="mb-1.5 block pl-1 text-sm font-semibold text-muted">{labels.category}</span>
             <span className="relative block">
-              <select value={filters.category} onChange={(e) => update({ category: e.target.value })} className={select}>
+              <select value={filters.category} onChange={(e) => {
+                  const category = e.target.value;
+                  // Drop a brand that isn't sold in the new category.
+                  update({ category, brand: brandsFor(category).includes(filters.brand) ? filters.brand : "" });
+                }} className={select}>
               <option value="">{labels.allCategories}</option>
               {categories.map((c) => (
                 <option key={c.id} value={c.id}>
@@ -118,7 +127,7 @@ export function Catalog({
             <span className="relative block">
               <select value={filters.brand} onChange={(e) => update({ brand: e.target.value })} className={select}>
               <option value="">{labels.allBrands}</option>
-              {brands.map((b) => (
+              {brandOptions.map((b) => (
                 <option key={b} value={b}>
                   {b}
                 </option>
