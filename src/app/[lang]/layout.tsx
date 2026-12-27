@@ -30,6 +30,8 @@ export async function generateMetadata(): Promise<Metadata> {
     // Tells the Dark Reader extension to leave the site alone: its forced dark
     // colours break the neumorphic shadows and cause React hydration warnings.
     other: { "darkreader-lock": "on" },
+    // Keeps search engines away from the preview (sample data) until launch.
+    ...(process.env.KSN_NOINDEX === "1" && { robots: { index: false, follow: false } }),
   };
 }
 

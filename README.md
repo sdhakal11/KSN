@@ -56,7 +56,7 @@ To open it on your phone, connect to the same Wi-Fi and use the `Network:` addre
 
 ## Where the content comes from
 
-Everything on the site (products, prices, categories, branches, stock) comes from the Google Sheet **KSN Website Data**. Edit the sheet and the live site picks it up within about 5 minutes. The sheet's "How to edit" tab explains the rules for whoever updates it.
+Everything on the site (products, prices, categories, branches, stock) comes from the Google Sheet **KSN Website Data**. Edit the sheet and the live site picks it up at the next hourly rebuild (or straight away if you run the deploy workflow by hand, see below). The sheet's "How to edit" tab explains the rules for whoever updates it.
 
 The sheet must be shared as **Anyone with the link can view**, because the site downloads it without logging in.
 
@@ -65,6 +65,42 @@ If the sheet can't be read while running `npm run dev`, the site falls back to `
 Branches: each row is one shop. `Name` is the location (Birtamod) and `Shop name` is the name on the shop (Red Panda Auto, Mithila Krishi Sansar). On the Stock tab, branch columns are headed with the branch ID, so two shops in the same town don't clash.
 
 Photos: put a link per line in the Photo link column. Google Drive links work if the file is shared as "Anyone with the link"; the site resizes them automatically.
+
+## Deploying (GitHub Pages)
+
+The site is published to GitHub Pages by `.github/workflows/deploy.yml`. GitHub Pages only serves plain files, so the workflow builds a static copy of the site (`KSN_STATIC_EXPORT=1` turns that on in `next.config.ts`) and publishes the `out/` folder.
+
+It runs:
+- on every push to `main`
+- every hour, so edits to the Google Sheet show up without anyone pushing
+- by hand: **Actions** tab > **Deploy to GitHub Pages** > **Run workflow**
+
+If a build fails (for example the sheet can't be read), the last good version stays online.
+
+One-time setup: **Settings** > **Pages** > **Source: GitHub Actions**. The site is then at https://sdhakal11.github.io/KSN/.
+
+Repository variables (**Settings** > **Secrets and variables** > **Actions** > **Variables**):
+
+| Variable | Value | Effect |
+| --- | --- | --- |
+| `KSN_DATA_SOURCE` | `sheet` | Read the live Google Sheet. Without it the site shows `data/sample.xlsx`. |
+| `KSN_LIVE` | `true` | Let Google list the site. Without it every page has a "noindex" tag, so the preview stays out of search results. |
+
+Custom domain: once `ksn.com.np` is approved, enter it under **Settings** > **Pages** > **Custom domain** first, then add these DNS records where the domain's nameservers are hosted:
+
+| Type | Name | Value |
+| --- | --- | --- |
+| A | `@` | `185.199.108.153` |
+| A | `@` | `185.199.109.153` |
+| A | `@` | `185.199.110.153` |
+| A | `@` | `185.199.111.153` |
+| CNAME | `www` | `sdhakal11.github.io` |
+
+Then tick **Enforce HTTPS** once GitHub has issued the certificate. The workflow picks up the domain by itself (the `/KSN` prefix goes away).
+
+GitHub turns off hourly workflows in public repos after 60 days without commits. If the site stops picking up sheet edits, re-enable it in the Actions tab.
+
+To try the static build locally: `KSN_STATIC_EXPORT=1 KSN_DATA_SOURCE=sample npx next build`, then serve the `out/` folder.
 
 ## Code layout
 
@@ -78,6 +114,8 @@ src/components/            header, footer, product cards, catalog filters
 src/i18n/dictionaries.ts   all fixed text in English and Nepali
 src/lib/data.ts            downloads and caches the Google Sheet
 src/lib/parse-sheet.ts     turns the sheet into products/branches/stock
+scripts/static-extras.mjs  adds the "/" -> "/ne/" redirect page to the static build
+.github/workflows/         GitHub Pages deploy
 src/lib/site.ts            email and site URL
 ```
 

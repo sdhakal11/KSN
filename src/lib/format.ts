@@ -29,7 +29,13 @@ function internationalDigits(phone: string): string {
  */
 export function imageUrl(link: string, width = 800): string {
   const id = driveFileId(link);
-  return id ? `https://lh3.googleusercontent.com/d/${id}=w${width}` : link;
+  if (id) return `https://lh3.googleusercontent.com/d/${id}=w${width}`;
+  return link.startsWith("/") ? asset(link) : link;
+}
+
+/** Path to a file in public/, with the GitHub Pages base path in front when there is one. */
+export function asset(path: string): string {
+  return (process.env.NEXT_PUBLIC_BASE_PATH || "") + path;
 }
 
 function driveFileId(link: string): string | null {
