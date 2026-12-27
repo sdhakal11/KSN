@@ -1,20 +1,10 @@
-import { Wheat } from "lucide-react";
-
 export function Logo({ name, tone = "light" }: { name: string; tone?: "light" | "dark" }) {
   const dark = tone === "dark";
   return (
     <span className="flex items-center gap-3">
-      <span
-        className={`grid size-11 shrink-0 place-items-center rounded-2xl ${
-          dark ? "neu-dark text-harvest-400" : "neu-sm text-brand-700"
-        }`}
-      >
-        <Wheat className="size-6" aria-hidden="true" />
-      </span>
-      <span className="flex flex-col leading-tight">
-        <span className={`text-lg font-bold ${dark ? "text-white" : "text-brand-800"}`}>{name}</span>
-        <span className={`text-xs font-semibold tracking-[0.2em] ${dark ? "text-brand-200" : "text-muted"}`}>KSN</span>
-      </span>
+      {/* eslint-disable-next-line @next/next/no-img-element -- static SVG, no resizing needed */}
+      <img src="/brand/ksn-logo-simple.svg" alt="KSN" width={76} height={44} className="h-11 w-auto shrink-0" />
+      <span className={`text-lg leading-tight font-bold ${dark ? "text-white" : "text-brand-800"}`}>{name}</span>
     </span>
   );
 }

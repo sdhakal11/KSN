@@ -5,6 +5,7 @@ import { Suspense } from "react";
 import { Catalog, ProductGrid, type CatalogLabels } from "@/components/catalog";
 import { isLocale, pick } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
+import { BackButton } from "@/components/back-button";
 import { getSiteData } from "@/lib/data";
 import { cardLabels, toCard } from "@/lib/view";
 
@@ -30,7 +31,10 @@ export default async function ProductsPage() {
     .filter((c) => data.products.some((p) => p.categoryId === c.id))
     .map((c) => ({ id: c.id, name: pick(c.name, locale) }));
   const brands = [...new Set(data.products.map((p) => p.brand).filter(Boolean))].sort();
-  const branches = data.branches.map((b) => ({ id: b.id, name: pick(b.name, locale) }));
+  const branches = data.branches.map((b) => ({
+    id: b.id,
+    name: [pick(b.name, locale), pick(b.shop, locale)].filter(Boolean).join(" · "),
+  }));
 
   const labels: CatalogLabels = {
     ...cardLabels(dict),
@@ -50,6 +54,7 @@ export default async function ProductsPage() {
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-10">
+      <BackButton fallback={`/${locale}`} label={dict.nav.back} />
       <h1 className="text-3xl font-bold text-brand-900 md:text-4xl">{dict.catalog.title}</h1>
       <p className="mb-6 mt-2 max-w-2xl text-lg text-muted">{dict.catalog.intro}</p>
       {/* The filters read the URL, so they render in the browser. The full list

@@ -27,7 +27,10 @@ export type Product = {
 
 export type Branch = {
   id: string;
+  /** Location, e.g. Birtamod. */
   name: Localized;
+  /** Name of the shop at this location, e.g. Red Panda Auto. Empty if not set. */
+  shop: Localized;
   address: Localized;
   phones: string[];
   whatsapp: string;

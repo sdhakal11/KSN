@@ -32,6 +32,7 @@ export async function Footer({ locale, dict }: { locale: Locale; dict: Dictionar
                 <Link href={`/${locale}/branches#${b.id}`} className="font-semibold text-white hover:underline">
                   {pick(b.name, locale)}
                 </Link>
+                {pick(b.shop, locale) && <p className="text-xs text-brand-200">{pick(b.shop, locale)}</p>}
                 {b.phones[0] && (
                   <a
                     href={telHref(b.phones[0])}

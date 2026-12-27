@@ -6,6 +6,8 @@ import "@fontsource/mukta/500.css";
 import "@fontsource/mukta/600.css";
 import "@fontsource/mukta/700.css";
 import "../globals.css";
+import { Suspense } from "react";
+import { NavTracker } from "@/components/back-button";
 import { Footer } from "@/components/footer";
 import { Header } from "@/components/header";
 import { isLocale, locales } from "@/i18n/config";
@@ -27,7 +29,7 @@ export async function generateMetadata(): Promise<Metadata> {
     openGraph: { siteName: dict.site.name, locale: locale === "ne" ? "ne_NP" : "en_US", type: "website" },
     // Tells the Dark Reader extension to leave the site alone: its forced dark
     // colours break the neumorphic shadows and cause React hydration warnings.
-    other: { "darkreader-lock": "" },
+    other: { "darkreader-lock": "on" },
   };
 }
 
@@ -43,6 +45,9 @@ export default async function RootLayout({ children }: LayoutProps<"/[lang]">) {
   return (
     <html lang={locale} className="h-full antialiased">
       <body className="flex min-h-full flex-col">
+        <Suspense fallback={null}>
+          <NavTracker />
+        </Suspense>
         <Header locale={locale} dict={dict} />
         <main className="flex-1">{children}</main>
         <Footer locale={locale} dict={dict} />

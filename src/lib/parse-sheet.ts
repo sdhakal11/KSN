@@ -34,6 +34,7 @@ export async function parseWorkbook(buffer: ArrayBuffer): Promise<SiteData> {
       return {
         id,
         name: { en: row.get("Name (English)"), ne: row.get("Name (Nepali)") },
+        shop: { en: row.get("Shop name (English)"), ne: row.get("Shop name (Nepali)") },
         address: { en: row.get("Address (English)"), ne: row.get("Address (Nepali)") },
         phones: splitList(row.get("Phone numbers")),
         whatsapp: row.get("WhatsApp number"),
@@ -110,12 +111,17 @@ function readStock(workbook: ExcelJS.Workbook, branches: Branch[], warnings: str
   const sheet = workbook.getWorksheet("Stock");
   if (!sheet) throw new Error('The sheet has no "Stock" tab. Tab names must not be changed.');
 
-  // Branch columns are headed with the branch's English name (or its ID).
+  // Branch columns are headed with the branch's ID (any case, spaces allowed:
+  // "Red Panda Auto" matches red-panda-auto). A location or shop name also
+  // works when only one branch has it; two shops in Birtamod need their IDs.
   const branchByHeader = new Map<string, string>();
+  const counts = new Map<string, number>();
+  for (const b of branches) for (const k of [b.name.en, b.shop.en]) if (k) counts.set(normalize(k), (counts.get(normalize(k)) ?? 0) + 1);
   for (const b of branches) {
-    branchByHeader.set(normalize(b.name.en), b.id);
-    branchByHeader.set(normalize(b.id), b.id);
+    for (const k of [b.name.en, b.shop.en]) if (k && counts.get(normalize(k)) === 1) branchByHeader.set(normalize(k), b.id);
   }
+  for (const b of branches) branchByHeader.set(normalize(b.id), b.id);
+  for (const b of branches) branchByHeader.set(normalize(b.id.replace(/-/g, " ")), b.id);
 
   let idCol = 0;
   const branchCols: { col: number; branchId: string }[] = [];

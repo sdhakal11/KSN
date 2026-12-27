@@ -5,6 +5,7 @@ import { lang } from "next/root-params";
 import { ArrowRight, Clock, ExternalLink, MapPin, MessageCircle, Phone } from "lucide-react";
 import { isLocale, pick } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
+import { BackButton } from "@/components/back-button";
 import { getSiteData } from "@/lib/data";
 import { telHref, whatsappHref } from "@/lib/format";
 
@@ -27,6 +28,7 @@ export default async function BranchesPage() {
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-10">
+      <BackButton fallback={`/${locale}`} label={dict.nav.back} />
       <h1 className="text-3xl font-bold text-brand-900 md:text-4xl">{dict.branches.title}</h1>
       <p className="mb-8 mt-2 max-w-2xl text-lg text-muted">{dict.branches.intro}</p>
 
@@ -37,7 +39,10 @@ export default async function BranchesPage() {
           return (
             <li key={b.id} id={b.id} className="neu scroll-mt-32 rounded-[2rem] p-6">
               <div className="flex items-start justify-between gap-3">
-                <h2 className="text-2xl font-bold text-brand-800">{pick(b.name, locale)}</h2>
+                <div>
+                  <h2 className="text-2xl font-bold text-brand-800">{pick(b.name, locale)}</h2>
+                  {pick(b.shop, locale) && <p className="font-semibold text-muted">{pick(b.shop, locale)}</p>}
+                </div>
                 {inStock > 0 && (
                   <span className="neu-inset-sm shrink-0 rounded-full px-3 py-1 text-sm font-semibold text-stock-in">
                     {dict.branches.inStock(inStock)}

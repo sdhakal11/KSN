@@ -4,14 +4,55 @@ Brochure site for KSN: what we sell, starting prices, branches, and which branch
 
 Built with Next.js 16 (App Router, Cache Components) and Tailwind CSS 4.
 
-## Run it
+## Run it locally
+
+### 1. Install the tools (once)
+
+- **Git**: https://git-scm.com
+- **Node.js 20.9 or newer** (pick the LTS version): https://nodejs.org
+
+On Windows you can install both from PowerShell instead:
+
+```powershell
+winget install --id Git.Git -e
+winget install --id OpenJS.NodeJS.LTS -e
+```
+
+Close and reopen your terminal afterwards, then check with `git --version` and `node --version`.
+
+### 2. Get the code
 
 ```bash
+git clone https://github.com/sdhakal11/KSN.git
+cd KSN
 npm install
+```
+
+### 3. Start it
+
+```bash
 npm run dev
 ```
 
-Open http://localhost:3000. It redirects to `/ne` (Nepali); `/en` is English.
+Open http://localhost:3000. It redirects to `/ne` (Nepali); `/en` is English. Pages: `/en`, `/en/products`, `/en/products/eicher-380`, `/en/branches`.
+
+You don't need access to the Google Sheet. If the dev server can't read it, it uses the test data in `data/sample.xlsx` and prints a warning in the terminal. That's expected. Edits to code and styles show up in the browser as soon as you save.
+
+To open it on your phone, connect to the same Wi-Fi and use the `Network:` address the terminal prints (e.g. `http://192.168.1.5:3000`). On Windows, allow Node.js through the firewall for private networks when asked.
+
+### Common problems
+
+- **`npm.ps1 cannot be loaded because running scripts is disabled`** (Windows PowerShell): run `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned`, answer Y, and open a new terminal. Or use `npm.cmd` instead of `npm`.
+- **`Could not read package.json`**: you're in the wrong folder. `cd` into the folder that contains `package.json`.
+- **Hydration warnings in the browser console** with `data-darkreader` in them: the Dark Reader extension is changing the page. Turn it off for localhost.
+
+## Where the styles live
+
+- `src/app/globals.css`: colours and the neumorphic shadow utilities (`neu`, `neu-lg`, `neu-inset`, `neu-btn`, `neu-primary`, `neu-accent`, ...). Change a shadow or colour here and it changes everywhere.
+- `src/components/`: header, footer, logo, product card, stock badge, catalog filters.
+- `src/app/[lang]/`: the page layouts.
+- Styling is Tailwind CSS classes in the components. Font is Mukta (Latin + Devanagari).
+- Placeholder product drawings are in `public/samples/`.
 
 ## Where the content comes from
 
@@ -20,6 +61,8 @@ Everything on the site (products, prices, categories, branches, stock) comes fro
 The sheet must be shared as **Anyone with the link can view**, because the site downloads it without logging in.
 
 If the sheet can't be read while running `npm run dev`, the site falls back to `data/sample.xlsx` and prints a warning. In a production build it fails instead, so fake data never goes live. To always use the sample, create `.env.local` with `KSN_DATA_SOURCE=sample` (see `.env.example`).
+
+Branches: each row is one shop. `Name` is the location (Birtamod) and `Shop name` is the name on the shop (Red Panda Auto, Mithila Krishi Sansar). On the Stock tab, branch columns are headed with the branch ID, so two shops in the same town don't clash.
 
 Photos: put a link per line in the Photo link column. Google Drive links work if the file is shared as "Anyone with the link"; the site resizes them automatically.
 

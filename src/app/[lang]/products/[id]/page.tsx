@@ -3,7 +3,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { lang } from "next/root-params";
 import { Suspense } from "react";
-import { ArrowLeft, Info, MessageCircle, Phone } from "lucide-react";
+import { Info, MessageCircle, Phone } from "lucide-react";
+import { BackButton } from "@/components/back-button";
 import { ProductImage, StockBadge } from "@/components/product-bits";
 import { isLocale, pick, type Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
@@ -39,13 +40,7 @@ export default async function ProductPage(props: PageProps<"/[lang]/products/[id
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-8">
-      <Link
-        href={`/${locale}/products`}
-        className="neu-btn mb-8 inline-flex items-center gap-1.5 rounded-xl px-4 py-2 font-semibold text-brand-700"
-      >
-        <ArrowLeft className="size-4" aria-hidden="true" />
-        {dict.product.backToProducts}
-      </Link>
+      <BackButton fallback={`/${locale}/products`} label={dict.nav.back} />
       <Suspense fallback={<div className="neu-inset h-96 animate-pulse rounded-3xl" />}>
         <ProductDetails params={props.params} locale={locale} />
       </Suspense>
@@ -142,8 +137,11 @@ async function ProductDetails({
               {availability.map(({ branch, status }) => (
                 <li key={branch.id} className="neu flex flex-wrap items-center justify-between gap-3 rounded-2xl p-4">
                   <div className="space-y-1">
-                    <Link href={`/${locale}/branches#${branch.id}`} className="font-bold hover:text-brand-700">
+                    <Link href={`/${locale}/branches#${branch.id}`} className="block font-bold hover:text-brand-700">
                       {pick(branch.name, locale)}
+                      {pick(branch.shop, locale) && (
+                        <span className="block text-sm font-semibold text-muted">{pick(branch.shop, locale)}</span>
+                      )}
                     </Link>
                     <div>
                       <StockBadge status={status} label={dict.stock[status]} />

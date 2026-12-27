@@ -1,13 +1,19 @@
-import { Cog, Drill, Package, Shovel, Sprout, Tractor, Wheat, type LucideIcon } from "lucide-react";
+import { Cog, Drill, Package, Shovel, Sprout, Tractor, Wheat, Wind, Wrench, type LucideIcon } from "lucide-react";
 
 /** Icon for a category ID. Unknown categories get a generic box. */
 const byCategory: Record<string, LucideIcon> = {
   tractors: Tractor,
+  harvesting: Wheat,
+  planting: Sprout,
+  tillage: Cog,
+  "post-harvest": Wind,
+  other: Wrench,
+  // older IDs, kept so existing sheets still get icons
   rotavators: Cog,
   cultivators: Shovel,
   threshers: Wheat,
-  "power-tools": Drill,
   seeders: Sprout,
+  "power-tools": Drill,
 };
 
 export function CategoryIcon({ id, className }: { id: string; className?: string }) {

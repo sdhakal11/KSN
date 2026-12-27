@@ -7,6 +7,9 @@ const nextConfig: NextConfig = {
     // 404 page for URLs outside /ne and /en (the root layout lives under [lang]).
     globalNotFound: true,
   },
+  // Lets phones on the same Wi-Fi open the dev server by the computer's IP
+  // (e.g. http://192.168.1.5:3000). Only affects `npm run dev`.
+  allowedDevOrigins: ["192.168.*.*", "10.*.*.*", "172.*.*.*"],
   // exceljs is only used on the server to read the Google Sheet export.
   serverExternalPackages: ["exceljs"],
   cacheLife: {

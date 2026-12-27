@@ -5,7 +5,7 @@ const en = {
     name: "Krishi Sansar Nepal",
     shortName: "KSN",
     description:
-      "Tractors, rotavators, cultivators, threshers and other farm equipment, sold and serviced at our branches across Nepal.",
+      "Eicher tractors, harvesters, rice transplanters, threshers, rotavators and other farm machinery, sold and serviced at our shops across Nepal.",
   },
   nav: {
     home: "Home",
@@ -13,12 +13,13 @@ const en = {
     branches: "Branches",
     switchTo: "नेपाली",
     switchLabel: "नेपालीमा हेर्नुहोस्",
+    back: "Back",
   },
   home: {
     location: "Based in Birtamod, Jhapa",
     heroTitle: "Farm machinery you can rely on",
     heroText:
-      "Tractors, rotavators, cultivators, threshers and more. See prices and check which branch has it in stock before you travel.",
+      "Tractors, harvesters, rice transplanters, threshers and more. See prices and check which branch has it in stock before you travel.",
     browseProducts: "Browse products",
     findBranch: "Find a branch",
     categoriesTitle: "What we sell",
@@ -26,16 +27,17 @@ const en = {
     viewAll: "View all products",
     whyTitle: "Why buy from Krishi Sansar Nepal",
     why: [
-      { title: "Wide range", text: "From tractors to small tools, in one place." },
+      { title: "Wide range", text: "From tractors and harvesters to brush cutters, in one place." },
       { title: "Repair and service", text: "Our mechanics service what we sell." },
       { title: "Branches across Nepal", text: "Buy and get service close to home." },
-      { title: "Trusted brands", text: "Genuine machines from known manufacturers." },
+      { title: "Trusted brands", text: "Eicher tractors, Maschio rotavators, Rabindra threshers and Dasmesh harvesters." },
     ],
     statBranches: (n: number) => (n === 1 ? "1 branch" : `${n} branches`),
     statProducts: (n: number) => (n === 1 ? "1 machine listed" : `${n} machines listed`),
     statService: "Repair and service",
     branchesTitle: "Our branches",
     branchesText: "Call the branch nearest to you to ask about a machine or book a visit.",
+    allBranches: (n: number) => `See all ${n} branches`,
   },
   product: {
     startingFrom: "Starting from",
@@ -113,7 +115,7 @@ const ne: Dictionary = {
     name: "कृषि संसार नेपाल",
     shortName: "KSN",
     description:
-      "ट्र्याक्टर, रोटाभेटर, कल्टिभेटर, थ्रेसर र अन्य कृषि उपकरण, नेपालभरका हाम्रा शाखाहरूमा बिक्री र मर्मत।",
+      "आइसर ट्र्याक्टर, हार्भेस्टर, धान रोपाइँ मेसिन, थ्रेसर, रोटाभेटर र अन्य कृषि यन्त्र, नेपालभरका हाम्रा पसलहरूमा बिक्री र मर्मत।",
   },
   nav: {
     home: "गृहपृष्ठ",
@@ -121,12 +123,13 @@ const ne: Dictionary = {
     branches: "शाखाहरू",
     switchTo: "English",
     switchLabel: "View in English",
+    back: "पछाडि",
   },
   home: {
     location: "बिर्तामोड, झापा",
     heroTitle: "भरपर्दो कृषि यन्त्र",
     heroText:
-      "ट्र्याक्टर, रोटाभेटर, कल्टिभेटर, थ्रेसर र अरू धेरै। मूल्य हेर्नुहोस् र जानुअघि कुन शाखामा उपलब्ध छ जाँच गर्नुहोस्।",
+      "ट्र्याक्टर, हार्भेस्टर, धान रोपाइँ मेसिन, थ्रेसर र अरू धेरै। मूल्य हेर्नुहोस् र जानुअघि कुन शाखामा उपलब्ध छ जाँच गर्नुहोस्।",
     browseProducts: "उत्पादनहरू हेर्नुहोस्",
     findBranch: "शाखा खोज्नुहोस्",
     categoriesTitle: "हामी के बेच्छौं",
@@ -134,16 +137,17 @@ const ne: Dictionary = {
     viewAll: "सबै उत्पादन हेर्नुहोस्",
     whyTitle: "कृषि संसार नेपालबाटै किन किन्ने",
     why: [
-      { title: "धेरै विकल्प", text: "ट्र्याक्टरदेखि साना औजारसम्म, एकै ठाउँमा।" },
+      { title: "धेरै विकल्प", text: "ट्र्याक्टर र हार्भेस्टरदेखि ब्रस कटरसम्म, एकै ठाउँमा।" },
       { title: "मर्मत र सर्भिस", text: "हामीले बेचेका यन्त्र हाम्रै मिस्त्रीले सर्भिस गर्छन्।" },
       { title: "नेपालभर शाखा", text: "घर नजिकै किन्नुहोस् र सर्भिस पाउनुहोस्।" },
-      { title: "भरपर्दो ब्रान्ड", text: "चिनिएका कम्पनीका सक्कली यन्त्र।" },
+      { title: "भरपर्दो ब्रान्ड", text: "आइसर ट्र्याक्टर, मास्चियो रोटाभेटर, रवीन्द्र थ्रेसर र दशमेश हार्भेस्टर।" },
     ],
     statBranches: (n: number) => `${toNepaliDigits(n)} शाखा`,
     statProducts: (n: number) => `${toNepaliDigits(n)} यन्त्र सूचीमा`,
     statService: "मर्मत र सर्भिस",
     branchesTitle: "हाम्रा शाखाहरू",
     branchesText: "कुनै यन्त्रबारे सोध्न वा भेट्न आउन नजिकको शाखामा फोन गर्नुहोस्।",
+    allBranches: (n: number) => `सबै ${toNepaliDigits(n)} शाखा हेर्नुहोस्`,
   },
   product: {
     startingFrom: "सुरुवाती मूल्य",

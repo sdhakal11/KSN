@@ -23,6 +23,8 @@ export default async function HomePage() {
   // Show 4 or 8 so the desktop grid has no half-empty row.
   const shown = pool.slice(0, pool.length >= 8 ? 8 : Math.min(pool.length, 4));
   const labels = cardLabels(dict);
+  // Branches with a phone number first; the hero card shows up to 6.
+  const quickBranches = [...data.branches].sort((a, b) => Number(!a.phones.length) - Number(!b.phones.length)).slice(0, 6);
   const stats = [
     { icon: Store, text: dict.home.statBranches(data.branches.length) },
     { icon: Tractor, text: dict.home.statProducts(data.products.length) },
@@ -81,13 +83,14 @@ export default async function HomePage() {
             <h2 className="text-xl font-bold text-brand-800">{dict.home.branchesTitle}</h2>
             <p className="mb-4 text-sm text-muted">{dict.home.branchesText}</p>
             <ul className="space-y-3">
-              {data.branches.map((b) => (
+              {quickBranches.map((b) => (
                 <li
                   key={b.id}
                   className="neu-inset-sm flex items-center justify-between gap-3 rounded-2xl py-2 pl-4 pr-2"
                 >
-                  <Link href={`/${locale}/branches#${b.id}`} className="font-semibold hover:text-brand-700">
-                    {pick(b.name, locale)}
+                  <Link href={`/${locale}/branches#${b.id}`} className="leading-tight hover:text-brand-700">
+                    <span className="block font-semibold">{pick(b.name, locale)}</span>
+                    {pick(b.shop, locale) && <span className="block text-xs text-muted">{pick(b.shop, locale)}</span>}
                   </Link>
                   {b.phones[0] && (
                     <a
@@ -101,6 +104,15 @@ export default async function HomePage() {
                 </li>
               ))}
             </ul>
+            {data.branches.length > quickBranches.length && (
+              <Link
+                href={`/${locale}/branches`}
+                className="neu-btn mt-4 flex items-center justify-center gap-1 rounded-xl py-2 text-sm font-semibold text-brand-700"
+              >
+                {dict.home.allBranches(data.branches.length)}
+                <ArrowRight className="size-4" aria-hidden="true" />
+              </Link>
+            )}
           </div>
         </div>
       </section>
