@@ -39,6 +39,7 @@ jobs:
           NEXT_PUBLIC_BASE_PATH: ${{ steps.pages.outputs.base_path }}
           NEXT_PUBLIC_SITE_URL: ${{ steps.pages.outputs.base_url }}
           KSN_DATA_SOURCE: ${{ vars.KSN_DATA_SOURCE || 'sample' }}
+          NEXT_PUBLIC_INQUIRY_URL: ${{ vars.KSN_INQUIRY_URL }}
           KSN_NOINDEX: ${{ vars.KSN_LIVE == 'true' && '0' || '1' }}
 
       - uses: actions/upload-pages-artifact@v4
