@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { lang } from "next/root-params";
 import { Suspense } from "react";
-import { Info, MessageCircle, Phone } from "lucide-react";
+import { Info, MessageCircle, Phone, Send } from "lucide-react";
 import { BackButton } from "@/components/back-button";
 import { ProductImage, StockBadge } from "@/components/product-bits";
 import { isLocale, pick, type Locale } from "@/i18n/config";
@@ -125,6 +125,13 @@ async function ProductDetails({
             <Info className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
             {dict.product.priceNote}
           </p>
+          <Link
+            href={`/${locale}/inquiry?product=${product.id}`}
+            className="neu-accent mt-4 inline-flex items-center gap-2 rounded-xl px-5 py-2.5 font-bold"
+          >
+            <Send className="size-4" aria-hidden="true" />
+            {dict.product.inquire}
+          </Link>
         </div>
 
         {description && <p className="text-lg text-ink">{description}</p>}

@@ -66,6 +66,26 @@ Branches: each row is one shop. `Name` is the location (Birtamod) and `Shop name
 
 Photos: put a link per line in the Photo link column. Google Drive links work if the file is shared as "Anyone with the link"; the site resizes them automatically.
 
+## Inquiry form
+
+`/ne/inquiry` lets a customer pick a branch (and optionally a machine), leave their name and phone number, and send it. The "Send an inquiry" buttons on product pages and branch cards open it with the machine or branch already chosen.
+
+Inquiries are saved to a **separate, private** Google Sheet, never the public "KSN Website Data" sheet, because they contain customers' phone numbers. Each inquiry goes to an "All inquiries" tab and to a tab named after the branch. Branch staff change the Status column from "New" to "Called" once they've phoned the customer.
+
+One-time setup (about 5 minutes):
+
+1. Create a new Google Sheet called **KSN Inquiries**. Keep it private and share it only with family and branch staff.
+2. In that sheet: **Extensions** > **Apps Script**. Delete what's there and paste in `scripts/inquiries-apps-script.gs`. Save.
+3. **Deploy** > **New deployment** > gear icon > **Web app**. Set **Execute as: Me** and **Who has access: Anyone**. Click **Deploy** and allow access when Google asks. Google warns that the app isn't verified; that's expected for your own script, so click **Advanced** > **Go to ... (unsafe)**.
+4. Copy the **Web app URL** (ends in `/exec`). Opening it in a browser should show "KSN inquiry endpoint is running."
+5. On GitHub: **Settings** > **Secrets and variables** > **Actions** > **Variables** > add `KSN_INQUIRY_URL` with that URL, then re-run the deploy workflow.
+
+Until the URL is set, the form shows a "not switched on yet" note and the send button is disabled. To test locally, put `NEXT_PUBLIC_INQUIRY_URL=...` in `.env.local`.
+
+If you change the script later, use **Deploy** > **Manage deployments** > edit > **New version**. That keeps the same URL.
+
+Spam: a hidden field and a 3-second minimum catch simple bots. If spam becomes a problem, we can add a captcha.
+
 ## Deploying (GitHub Pages)
 
 The site is published to GitHub Pages by `.github/workflows/deploy.yml`. GitHub Pages only serves plain files, so the workflow builds a static copy of the site (`KSN_STATIC_EXPORT=1` turns that on in `next.config.ts`) and publishes the `out/` folder.
@@ -84,6 +104,7 @@ Repository variables (**Settings** > **Secrets and variables** > **Actions** > *
 | Variable | Value | Effect |
 | --- | --- | --- |
 | `KSN_DATA_SOURCE` | `sheet` | Read the live Google Sheet. Without it the site shows `data/sample.xlsx`. |
+| `KSN_INQUIRY_URL` | Apps Script `/exec` URL | Turns on the inquiry form (see "Inquiry form"). |
 | `KSN_LIVE` | `true` | Let Google list the site. Without it every page has a "noindex" tag, so the preview stays out of search results. |
 
 Custom domain: once `ksn.com.np` is approved, enter it under **Settings** > **Pages** > **Custom domain** first, then add these DNS records where the domain's nameservers are hosted:
@@ -115,6 +136,7 @@ src/i18n/dictionaries.ts   all fixed text in English and Nepali
 src/lib/data.ts            downloads and caches the Google Sheet
 src/lib/parse-sheet.ts     turns the sheet into products/branches/stock
 scripts/static-extras.mjs  adds the "/" -> "/ne/" redirect page to the static build
+scripts/inquiries-apps-script.gs  Google Apps Script that saves inquiries to a sheet
 .github/workflows/         GitHub Pages deploy
 src/lib/site.ts            email and site URL
 ```

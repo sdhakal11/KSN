@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { lang } from "next/root-params";
-import { ArrowRight, Clock, ExternalLink, MapPin, MessageCircle, Phone } from "lucide-react";
+import { ArrowRight, Clock, ExternalLink, MapPin, MessageCircle, Phone, Send } from "lucide-react";
 import { isLocale, pick } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
 import { BackButton } from "@/components/back-button";
@@ -86,6 +86,13 @@ export default async function BranchesPage() {
                 >
                   {dict.branches.seeProducts}
                   <ArrowRight className="size-4" aria-hidden="true" />
+                </Link>
+                <Link
+                  href={`/${locale}/inquiry?branch=${b.id}`}
+                  className="inline-flex items-center gap-1.5 neu-btn rounded-xl px-4 py-2 font-semibold text-brand-700"
+                >
+                  <Send className="size-4" aria-hidden="true" />
+                  {dict.branches.inquire}
                 </Link>
                 {b.whatsapp && (
                   <a

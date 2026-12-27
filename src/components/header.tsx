@@ -9,6 +9,7 @@ export function Header({ locale, dict }: { locale: Locale; dict: Dictionary }) {
   const nav = [
     { href: `/${locale}/products`, label: dict.nav.products },
     { href: `/${locale}/branches`, label: dict.nav.branches },
+    { href: `/${locale}/inquiry`, label: dict.nav.inquiry },
   ];
 
   const switchFallback = (
@@ -38,7 +39,7 @@ export function Header({ locale, dict }: { locale: Locale; dict: Dictionary }) {
           <LanguageSwitch locale={locale} label={dict.nav.switchTo} title={dict.nav.switchLabel} />
         </Suspense>
       </div>
-      <nav className="grid grid-cols-2 gap-3 px-4 pb-3 sm:hidden" aria-label="Main">
+      <nav className="grid grid-cols-3 gap-2 px-4 pb-3 sm:hidden" aria-label="Main">
         {nav.map((item) => (
           <Link
             key={item.href}
